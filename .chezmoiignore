@@ -1,6 +1,6 @@
 README.md
 
-{{- if eq .chezmoi.hostname "auspex" }}
+{{- if has .chezmoi.hostname .servers }}
 *
 !.vimrc
 !.vim/**

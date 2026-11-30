@@ -133,14 +133,14 @@ compdef -e 'PASSWORD_STORE_DIR=$FINPASSDIR _pass' fin
 # Color #
 #########
 
-# Use ansi for bat on auspex for a simple 16-color set, rendered in the local
+{{- if has .chezmoi.hostname .servers }}
+# Use ansi for bat on servers for a simple 16-color set, rendered in the local
 # terminal's palette.
-if [[ "$HOST" == auspex ]]; then
-    export BAT_THEME="ansi"
-else
-    export BAT_THEME_DARK="gruvbox-dark"
-    export BAT_THEME_LIGHT="gruvbox-light"
-fi
+export BAT_THEME="ansi"
+{{- else }}
+export BAT_THEME_DARK="gruvbox-dark"
+export BAT_THEME_LIGHT="gruvbox-light"
+{{- end }}
 
 if command -v tinty > /dev/null 2>&1; then
     # tinty's hooks run in a subprocess, so they cannot set variables here.

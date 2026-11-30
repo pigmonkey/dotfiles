@@ -1,0 +1,2 @@
+# Hosts that get the minimal server set of dotfiles.
+servers = ["auspex", "silicon"]

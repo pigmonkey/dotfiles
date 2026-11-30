@@ -2,7 +2,7 @@ set log-options = --show-signature
 set diff-options = --show-signature
 set main-view-date-local = yes
 
-{{- if ne .chezmoi.hostname "auspex" }}
+{{- if not (has .chezmoi.hostname .servers) }}
 source ~/.config/tig/theme.tigrc
 {{- end }}
 

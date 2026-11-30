@@ -2,7 +2,7 @@
     type = "git-repo"
     url = "https://github.com/tmux-plugins/tpm.git"
 
-{{- if ne .chezmoi.hostname "auspex" }}
+{{- if not (has .chezmoi.hostname .servers) }}
 [".config/mpv/scripts/mpv-reload"]
     type = "git-repo"
     url = "https://github.com/4e6/mpv-reload.git"
