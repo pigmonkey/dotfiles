@@ -78,11 +78,11 @@ super + c
 
 # Lock the screen
 super + l
-    /usr/local/bin/lock
+    loginctl lock-session "$XDG_SESSION_ID"
 
 # Lock the screen
 XF86ScreenSaver
-    /usr/local/bin/lock
+    loginctl lock-session "$XDG_SESSION_ID"
 
 # Change screen brightness
 XF86MonBrightnessUp
@@ -107,7 +107,7 @@ super + q
 
 # Suspend (F12)
 super + XF86Explorer
-    systemctl suspend
+    systemctl sleep
 
 # Vim anywhere
 super + v
