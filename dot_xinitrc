@@ -1,6 +1,9 @@
 #!/bin/sh
 
+# Load X resources before the session starts, so programs read Xft.dpi.
+[ -f ~/.Xresources ] && xrdb -merge ~/.Xresources
+
 [ -f /etc/xprofile ] && source /etc/xprofile
 [ -f ~/.xprofile ] && source ~/.xprofile
 
-exec i3 
+exec i3

@@ -1,6 +1,3 @@
-# Read the Xresources file if it exists.
-[[ -f ~/.Xresources ]] && xrdb -merge ~/.Xresources
-
 # Restore the desktop background.
 if [ -f ~/.fehbg ]; then
     sh ~/.fehbg &
