@@ -3,8 +3,8 @@ import vddedupe
 import vdnormcol
 import vdtabulate
 
-# Copy to clipboard via xclip
-options.clipboard_copy_cmd = 'xclip -selection clipboard'
+# Copy to clipboard
+options.clipboard_copy_cmd = 'clip'
 
 # Add current position to status bar
 options.disp_status_fmt = '({sheet.cursorRowIndex},{sheet.cursorColIndex}) ' + options.disp_status_fmt

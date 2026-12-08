@@ -47,7 +47,7 @@ set -g set-clipboard on
 set -ag terminal-overrides ',*:Ms=\E]52;c%p1%.0s;%p2%s\007'
 {{- else }}
 # Copy to system clipboard
-bind-key -T copy-mode-vi 'y' send -X copy-pipe-and-cancel "xclip -selection clipboard"
+bind-key -T copy-mode-vi 'y' send -X copy-pipe-and-cancel "clip"
 
 # Allow nested tmux to add a paste buffer.
 set -s set-clipboard on

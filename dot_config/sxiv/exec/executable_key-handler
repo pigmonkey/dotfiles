@@ -60,8 +60,8 @@ import() {
 }
 
 case "$KEY" in
-"y")        tr '\n' ' ' | xclip -i ;;
-"C-c")      while read file; do xclip -selection clipboard -target image/png "$file"; done ;;
+"y")        tr '\n' ' ' | clip -p ;;
+"C-c")      while read file; do clip -t image/png < "$file"; done ;;
 "C-e")      while read file; do alacritty -e "exiv2 pr -q -pa $file" & done ;;
 "C-g")      tr '\n' '\0' | xargs -0 gimp & ;;
 "C-comma")  rotate 270 ;;
