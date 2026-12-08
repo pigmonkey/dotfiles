@@ -1,6 +1,6 @@
 # Enable hardware decoding.
 hwdec=auto-safe
-# Stop screensaver (xautolock).
+# Do not lock the screen during playback.
 stop-screensaver=yes
 # Do not display audio file images.
 audio-display=no
