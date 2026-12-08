@@ -22,6 +22,7 @@ order += "volume master"
 order += "wireless wlp1s0"
 order += "ethernet eth0"
 order += "battery 1"
+order += "dpms"
 order += "load"
 order += "tztime local"
 
@@ -55,6 +56,12 @@ battery 1 {
 
 tztime local {
         format = "%Y-%m-%d %a %H:%M:%S"
+}
+
+# Click to toggle locking when idle.
+dpms {
+        icon_on = "LOCK"
+        icon_off = "NOLOCK"
 }
 
 load {
