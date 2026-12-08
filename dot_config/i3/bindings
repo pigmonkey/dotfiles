@@ -1,6 +1,9 @@
 # Bindings outside window management, on the super key.
 set $super Mod4
 
+# Apps run as their own systemd units, so systemd-oomd can stop one alone.
+set $app exec app2unit --
+
 #########
 # Media #
 #########
@@ -35,7 +38,7 @@ bindsym XF86AudioNext exec --no-startup-id mpc -q next
 bindsym $super+slash exec --no-startup-id mpd-notify
 
 # Play the video URL in the clipboard
-bindsym $super+m exec --no-startup-id play
+bindsym $super+m $app play
 
 
 ################
@@ -43,16 +46,16 @@ bindsym $super+m exec --no-startup-id play
 ################
 
 # Launch terminal
-bindsym $super+t exec $TERMINAL
+bindsym $super+t $app $TERMINAL
 
 # Launch web browser
-bindsym $super+w exec firefox -P default
+bindsym $super+w $app firefox -P default
 
 # Launch web browser with work profile
-bindsym $super+Shift+w exec firefox -P work
+bindsym $super+Shift+w $app firefox -P work
 
 # Launch application launcher
-bindsym $super+space exec --no-startup-id rofi -show run
+bindsym $super+space exec --no-startup-id rofi -show run -run-command 'app2unit -- {cmd}'
 
 # Launch window switcher
 bindsym $mod+Tab exec --no-startup-id rofi -show window
@@ -61,7 +64,7 @@ bindsym $mod+Tab exec --no-startup-id rofi -show window
 bindsym $super+p exec --no-startup-id pass-menu
 
 # Launch qalculator
-bindsym $super+c exec qalculate-gtk
+bindsym $super+c $app qalculate-gtk
 
 
 ########
