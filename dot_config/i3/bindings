@@ -1,9 +1,6 @@
 # Bindings outside window management, on the super key.
 set $super Mod4
 
-# Apps run as their own systemd units, so systemd-oomd can stop one alone.
-set $app exec app2unit --
-
 #########
 # Media #
 #########

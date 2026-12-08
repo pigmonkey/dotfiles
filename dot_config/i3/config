@@ -4,7 +4,10 @@
 #
 set $mod Mod1
 
-# Include shared key bindings.
+# Apps run as their own systemd units, so systemd-oomd can stop one alone.
+set $app exec app2unit --
+
+# Include shared key bindings. Variables set there aren't visible here.
 include ~/.config/i3/bindings
 
 # Colors from X resource database, with gruvbox-dark fallback.
