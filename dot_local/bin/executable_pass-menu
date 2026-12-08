@@ -1,0 +1,5 @@
+#!/bin/bash
+# Choose a password store, then open it in rofi-pass.
+
+store=$(printf '%s\n' "$HOME/.password-store" "$ALTPASSDIR" | rofi -dmenu) || exit
+rofi-pass --root "$store"

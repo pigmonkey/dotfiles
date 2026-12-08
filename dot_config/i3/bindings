@@ -1,0 +1,114 @@
+# Bindings outside window management, on the super key.
+set $super Mod4
+
+#########
+# Media #
+#########
+
+# Toggle mute
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Toggle mic mute
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+
+# Change volume
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2%
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2%
+bindsym $super+k exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2%
+bindsym $super+j exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2%
+
+# Change volume, chunky
+bindsym $super+Shift+k exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10%
+bindsym $super+Shift+j exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10%
+
+# Toggle mpd
+bindsym $super+0 exec --no-startup-id mpc -q toggle
+bindsym XF86AudioPlay exec --no-startup-id mpc -q toggle
+
+# Navigate mpd playlist
+bindsym $super+comma exec --no-startup-id mpc -q prev
+bindsym $super+period exec --no-startup-id mpc -q next
+bindsym XF86AudioPrev exec --no-startup-id mpc -q prev
+bindsym XF86AudioNext exec --no-startup-id mpc -q next
+
+# Display current mpd track
+bindsym $super+slash exec --no-startup-id mpd-notify
+
+# Play the video URL in the clipboard
+bindsym $super+m exec --no-startup-id play
+
+
+################
+# Applications #
+################
+
+# Launch terminal
+bindsym $super+t exec $TERMINAL
+
+# Launch web browser
+bindsym $super+w exec firefox -P default
+
+# Launch web browser with work profile
+bindsym $super+Shift+w exec firefox -P work
+
+# Launch application launcher
+bindsym $super+space exec --no-startup-id rofi -show run
+
+# Launch window switcher
+bindsym $mod+Tab exec --no-startup-id rofi -show window
+
+# Launch password manager
+bindsym $super+p exec --no-startup-id pass-menu
+
+# Launch qalculator
+bindsym $super+c exec qalculate-gtk
+
+
+########
+# Misc #
+########
+
+# Lock the screen
+bindsym $super+l exec --no-startup-id loginctl lock-session "$XDG_SESSION_ID"
+bindsym XF86ScreenSaver exec --no-startup-id loginctl lock-session "$XDG_SESSION_ID"
+
+# Change screen brightness
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +5%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 5%-
+
+# Take a screenshot
+bindsym Print exec --no-startup-id flameshot full -p ~/www
+bindsym $super+Control+s exec --no-startup-id flameshot full -p ~/www
+bindsym $super+s exec --no-startup-id flameshot gui
+bindsym $super+Shift+s exec --no-startup-id teiler
+
+# Generate a QR code from the clipboard
+bindsym $super+q exec --no-startup-id qcode
+
+# Suspend (F12)
+bindsym $super+XF86Explorer exec --no-startup-id systemctl sleep
+
+# Visual window focus
+bindsym $super+f exec --no-startup-id wmfocus --font PragmataPro:72 --bgcolorcurrent "#83a598" --textcolorcurrent "#282828" --bgcolor "#282828" --textcolor "#d5c4a1" --halign center --valign center
+
+
+#########
+# Mouse #
+#########
+
+bindsym --whole-window button9 exec --no-startup-id xte 'key Page_Up'
+bindsym --whole-window button8 exec --no-startup-id xte 'key Page_Down'
+
+
+#########
+# Dunst #
+#########
+
+# Close last message
+bindsym Control+space exec --no-startup-id dunstctl close
+
+# Close all messages
+bindsym Control+Shift+space exec --no-startup-id dunstctl close-all
+
+# Redisplay last message
+bindsym Control+grave exec --no-startup-id dunstctl history-pop

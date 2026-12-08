@@ -1,0 +1,8 @@
+#!/bin/sh
+# Show the current mpd track as a notification.
+
+notify-send -u low \
+    "$(mpc -f '%title%' current)" \
+    "by $(mpc -f '%artist%' current)
+on $(mpc -f '%album%' current) (#$(mpc -f '%track%' current))
+$(mpc -f '%originaldate%' current)"
