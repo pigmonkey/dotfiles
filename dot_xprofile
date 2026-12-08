@@ -1,40 +1,13 @@
 # Read the Xresources file if it exists.
 [[ -f ~/.Xresources ]] && xrdb -merge ~/.Xresources
 
-# Bind keys with sxhkd.
-sxhkd &
-
-# Launch the screen locker.
-xautolock -time 09 -locker "/usr/local/bin/lock" -detectsleep -secure -corners 0-00 -cornerdelay 3 -cornerredelay 20 &
-
 # Restore the desktop background.
 if [ -f ~/.fehbg ]; then
     sh ~/.fehbg &
 fi
-
-# Control volume with pasystray.
-pasystray &
-
-# NetworkManager for managing networks.
-nm-applet &
-
-# Hide the cursor when idle.
-unclutter &
-
-# Notifications with dunst
-dunst &
 
 # Adjust color temperature with Redshift.
 redswitch -g
 
 # Load the best monitor profile available
 autorandr --change --default default
-
-# Udiskie for mounting.
-udiskie &
-
-# Blueman for bluetooth
-blueman-applet &
-
-# KDE Connect tray incon
-kdeconnect-indicator &
