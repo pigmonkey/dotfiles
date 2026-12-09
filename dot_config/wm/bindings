@@ -61,6 +61,9 @@ bindsym $mod+Tab exec --no-startup-id rofi -show window
 # Launch password manager
 bindsym $super+p exec --no-startup-id pass-menu
 
+# Network menu
+bindsym $super+n exec --no-startup-id networkmanager_dmenu
+
 # Launch qalculator
 bindsym $super+c $app qalculate-gtk
 
