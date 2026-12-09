@@ -9,3 +9,9 @@ help_color="#ff0000"
 _rofi () {
     rofi -i -no-auto-select -no-levenshtein-sort "$@"
 }
+
+# Type and copy with Wayland tools under sway; X keeps xdotool and xclip.
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    backend=wtype
+    clipboard_backend=wl-clipboard
+fi
