@@ -8,6 +8,13 @@ icons = "none"
 [icons.overrides]
 toggle_on = "LOCK"
 toggle_off = "NOLOCK"
+# Nerd Font Material Design icons (ttf-nerd-fonts-symbols-mono), as in
+# i3status-rust's material-nf set: speaker by level, microphone, crossed out
+# when muted.
+volume = ["\U000f057f", "\U000f0580", "\U000f057e"]
+volume_muted = "\U000f075f"
+microphone = ["\U000f036c", "\U000f036c", "\U000f036c"]
+microphone_muted = "\U000f036d"
 
 [theme]
 theme = "tinty"
@@ -47,11 +54,12 @@ block = "backlight"
 format = " ☼: $brightness "
 missing_format = ""
 
-# Click to mute, scroll to change, right-click for the mixer. Muted is red.
+# Click to mute, scroll to change, right-click for the mixer. Muted shows a
+# red crossed-out icon.
 [[block]]
 block = "sound"
 driver = "pulseaudio"
-format = " ♪: {$volume|muted} "
+format = " $icon{ $volume|} "
 show_volume_when_muted = false
 step_width = 5
 max_vol = 120
@@ -68,7 +76,7 @@ cmd = "app2unit -- pavucontrol"
 block = "sound"
 driver = "pulseaudio"
 device_kind = "source"
-format = " mic: {$volume|muted} "
+format = " $icon{ $volume|} "
 show_volume_when_muted = false
 step_width = 5
 max_vol = 120
