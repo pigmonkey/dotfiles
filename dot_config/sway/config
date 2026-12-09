@@ -31,3 +31,7 @@ for_window [app_id="mpv"] focus
 
 # Xft.dpi 144 on X.
 output * scale 1.5
+
+# A reload re-lays out outputs from this file; have kanshi reapply its profile.
+# At startup kanshi isn't running yet, so this fails harmlessly.
+exec_always kanshictl reload
