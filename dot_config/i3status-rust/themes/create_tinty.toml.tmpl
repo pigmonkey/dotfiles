@@ -1,0 +1,23 @@
+{{- /* Seeds the bar colours tinty-hook-misc rewrites live on every theme
+       switch. Only created if absent (create_), so the hook stays the sole
+       writer afterwards. Keep the two in step, so a fresh install matches a
+       theme switch. Idle text uses i3bar's statusline colour ("none"). */ -}}
+{{- $variant := includeTemplate "tinty-variant" . -}}
+{{- $good := "#98971a" -}}{{- $warning := "#d79921" -}}{{- $critical := "#fb4934" -}}
+{{- if eq $variant "light" -}}
+{{- $good = "#79740e" -}}{{- $warning = "#b57614" -}}{{- $critical = "#9d0006" -}}
+{{- end -}}
+# Written by tinty-hook-misc. Overwritten on every theme switch.
+idle_bg = "none"
+idle_fg = "none"
+info_bg = "none"
+info_fg = "none"
+good_bg = "none"
+good_fg = "{{ $good }}"
+warning_bg = "none"
+warning_fg = "{{ $warning }}"
+critical_bg = "none"
+critical_fg = "{{ $critical }}"
+separator = "native"
+separator_bg = "none"
+separator_fg = "none"

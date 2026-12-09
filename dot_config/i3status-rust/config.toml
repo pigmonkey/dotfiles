@@ -1,0 +1,113 @@
+# i3status-rust: see `man i3status-rs` and the block docs at
+# https://docs.rs/i3status-rs. Colors live in themes/tinty.toml, which tinty
+# rewrites on every theme switch.
+
+[icons]
+icons = "none"
+
+[icons.overrides]
+toggle_on = "LOCK"
+toggle_off = "NOLOCK"
+
+[theme]
+theme = "tinty"
+
+# Mail stuck in the msmtp queue; hidden when empty.
+[[block]]
+block = "custom"
+command = '''n=$(find ~/.msmtp.queue -name '*.mail' 2>/dev/null | wc -l); if [ "$n" -gt 0 ]; then printf '{"text":"msmtpq: %s","state":"Critical"}\n' "$n"; else echo '{"text":""}'; fi'''
+json = true
+hide_when_empty = true
+interval = 30
+
+# Load per CPU thread: amber when nearly saturated, red when tasks queue.
+[[block]]
+block = "load"
+format = " $1m.eng(w:4) "
+info = 0.8
+warning = 0.8
+critical = 1.0
+
+[[block]]
+block = "net"
+device = "wlp1s0"
+format = " W: ($signal_strength at $ssid) $ip "
+missing_format = " W: down "
+inactive_format = " W: down "
+
+[[block]]
+block = "net"
+device = "eth0"
+format = " E: $ip "
+missing_format = " E: down "
+inactive_format = " E: down "
+
+[[block]]
+block = "backlight"
+format = " ☼: $brightness "
+missing_format = ""
+
+# Click to mute, scroll to change, right-click for the mixer. Muted is red.
+[[block]]
+block = "sound"
+driver = "pulseaudio"
+format = " ♪: {$volume|muted} "
+show_volume_when_muted = false
+step_width = 5
+max_vol = 120
+[block.theme_overrides]
+warning_fg = { link = "critical_fg" }
+[[block.click]]
+button = "left"
+action = "toggle_mute"
+[[block.click]]
+button = "right"
+cmd = "app2unit -- pavucontrol"
+
+[[block]]
+block = "sound"
+driver = "pulseaudio"
+device_kind = "source"
+format = " mic: {$volume|muted} "
+show_volume_when_muted = false
+step_width = 5
+max_vol = 120
+[block.theme_overrides]
+warning_fg = { link = "critical_fg" }
+[[block.click]]
+button = "left"
+action = "toggle_mute"
+[[block.click]]
+button = "right"
+cmd = "app2unit -- pavucontrol"
+
+# Click to pause or resume locking when idle.
+[[block]]
+block = "toggle"
+format = " $icon "
+command_state = "idle-lock status"
+command_on = "idle-lock on"
+command_off = "idle-lock off"
+state_on = "good"
+state_off = "critical"
+interval = 5
+
+[[block]]
+block = "battery"
+format = " ⚡ BAT $percentage {$time |}"
+charging_format = " ⚇  CHR $percentage {$time |}"
+full_format = " ☻ FULL $percentage "
+not_charging_format = " IDLE $percentage "
+missing_format = " No battery "
+good = 100
+info = 100
+warning = 20
+critical = 10
+# Colored only when low.
+[block.theme_overrides]
+good_fg = "none"
+
+[[block]]
+block = "time"
+interval = 1
+format = " $timestamp.datetime(f:'%Y-%m-%d %a %H:%M:%S') "

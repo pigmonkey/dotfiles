@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Recolour applications that base16 templates do not serve.
 #
-# btop, i3status and dunst are handled here for *live* switching, but their
-# configs are also chezmoi templates that derive the same values from tinty's
-# current_scheme file. Both writers must agree, or chezmoi apply will prompt.
+# btop, i3status-rust and dunst are handled here for *live* switching, but
+# chezmoi also writes their colours from tinty's current_scheme file:
+# - btop.conf is a full template, so if the two disagree, chezmoi apply prompts.
+# - dunst and i3status-rust colours are create_ templates, written only when
+#   absent, so they never prompt; keep them in step so a fresh install matches.
 # bat is deliberately absent: BAT_THEME is exported by the shell instead.
 set -u
 
@@ -23,29 +25,36 @@ if [ -f "$btop_conf" ]; then
         "$btop_conf"
 fi
 
-# i3status. These literals must stay in step with
-# dot_config/i3status/config.tmpl, which renders the same values. They are
-# gruvbox-specific rather than derived from $TINTY_SCHEME_PALETTE, because
-# base16 maps base0B to gruvbox's bright green, which is louder than everything
-# else in the bar.
-i3status_conf="$HOME/.config/i3status/config"
-if [ -f "$i3status_conf" ]; then
+# i3status-rust. These literals must stay in step with
+# dot_config/i3status-rust/themes/create_tinty.toml.tmpl, which seeds the
+# identical file. They are gruvbox-specific rather than derived from
+# $TINTY_SCHEME_PALETTE, because base16 maps base0B to gruvbox's bright green,
+# which is louder than everything else in the bar.
+if [ -d "$HOME/.config/i3status-rust" ]; then
     if [ "$variant" = "light" ]; then
-        good="#79740e"; bad="#9d0006"; quiet="#665c54"
+        good="#79740e"; warning="#b57614"; critical="#9d0006"
     else
-        good="#98971a"; bad="#fb4934"; quiet="#bdae93"
+        good="#98971a"; warning="#d79921"; critical="#fb4934"
     fi
-    awk -v good="$good" -v bad="$bad" -v quiet="$quiet" '
-        /^[a-z].*\{/            { section = $1 }
-        /^\}/                   { section = "" }
-        section == "general" && /^[[:space:]]*color_good[[:space:]]*=/ {
-            sub(/=.*/, "= \"" good "\""); print; next }
-        section == "general" && /^[[:space:]]*color_bad[[:space:]]*=/ {
-            sub(/=.*/, "= \"" bad "\""); print; next }
-        (section == "wireless" || section == "ethernet") && /^[[:space:]]*color_bad[[:space:]]*=/ {
-            sub(/=.*/, "= \"" quiet "\""); print; next }
-        { print }
-    ' "$i3status_conf" > "$i3status_conf.tmp" && mv "$i3status_conf.tmp" "$i3status_conf"
+    mkdir -p "$HOME/.config/i3status-rust/themes"
+    cat > "$HOME/.config/i3status-rust/themes/tinty.toml" <<EOF
+# Written by tinty-hook-misc. Overwritten on every theme switch.
+idle_bg = "none"
+idle_fg = "none"
+info_bg = "none"
+info_fg = "none"
+good_bg = "none"
+good_fg = "$good"
+warning_bg = "none"
+warning_fg = "$warning"
+critical_bg = "none"
+critical_fg = "$critical"
+separator = "native"
+separator_bg = "none"
+separator_fg = "none"
+EOF
+    # i3status-rust reads its theme only at start; USR2 restarts it in place.
+    pkill -USR2 -x i3status-rs || true
 fi
 
 # vim reads ~/.vimrc_background if it exists and otherwise falls back to a

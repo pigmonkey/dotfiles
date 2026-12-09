@@ -203,10 +203,9 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
-# Start i3bar to display a workspace bar (plus the system information i3status
-# finds out, if available)
+# Start i3bar to display a workspace bar, with i3status-rust's blocks.
 bar {
-    status_command  py3status
+    status_command  i3status-rs
     position        top
     padding         0 0
     colors {

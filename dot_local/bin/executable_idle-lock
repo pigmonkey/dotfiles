@@ -1,0 +1,12 @@
+#!/bin/sh
+# Pause or resume locking when idle. Locking before sleep stays on either way.
+#
+#   idle-lock status   print "on" if idle locking is active, else nothing
+#   idle-lock on|off
+
+case "$1" in
+    status) xset q | grep -q 'DPMS is Enabled' && echo on; exit 0 ;;
+    on) xset +dpms s on ;;
+    off) xset -dpms s off ;;
+    *) echo "usage: idle-lock status | on | off" >&2; exit 2 ;;
+esac

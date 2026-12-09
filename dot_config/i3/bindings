@@ -6,21 +6,21 @@ set $super Mod4
 #########
 
 # Toggle mute
-bindsym XF86AudioMute exec --no-startup-id volume mute
+bindsym XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 
 # Toggle mic mute: Shift+mute
-bindsym Shift+XF86AudioMute exec --no-startup-id volume mic mute
-bindsym XF86AudioMicMute exec --no-startup-id volume mic mute
+bindsym Shift+XF86AudioMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bindsym XF86AudioMicMute exec --no-startup-id wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
 
 # Change volume
-bindsym XF86AudioRaiseVolume exec --no-startup-id volume +2%
-bindsym XF86AudioLowerVolume exec --no-startup-id volume -2%
-bindsym $super+k exec --no-startup-id volume +2%
-bindsym $super+j exec --no-startup-id volume -2%
+bindsym XF86AudioRaiseVolume exec --no-startup-id wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 2%+
+bindsym XF86AudioLowerVolume exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-
+bindsym $super+k exec --no-startup-id wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 2%+
+bindsym $super+j exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-
 
 # Change volume, chunky
-bindsym $super+Shift+k exec --no-startup-id volume +10%
-bindsym $super+Shift+j exec --no-startup-id volume -10%
+bindsym $super+Shift+k exec --no-startup-id wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 10%+
+bindsym $super+Shift+j exec --no-startup-id wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-
 
 # Toggle mpd
 bindsym $super+0 exec --no-startup-id mpc -q toggle
