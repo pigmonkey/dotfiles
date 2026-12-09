@@ -1,0 +1,4 @@
+#!/bin/sh
+# portrait matches the same screen as mobile, so keep it out of automatic
+# selection; load it by name: autorandr portrait
+exit 0
