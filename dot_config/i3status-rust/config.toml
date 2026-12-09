@@ -88,11 +88,12 @@ missing_format = ""
 block = "custom"
 command = "gammastep-bar"
 json = true
-format = " $icon $text "
+format = " $icon{ $text|} "
 interval = 60
 [[block.click]]
 button = "left"
 cmd = "gammastep-bar toggle"
+sync = true
 update = true
 
 # Click to mute, scroll to change, right-click for the mixer. Muted shows a

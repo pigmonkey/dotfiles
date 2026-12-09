@@ -20,7 +20,7 @@ case $1 in
 esac
 
 if ! systemctl --user --quiet is-active "$unit"; then
-    echo '{"icon":"gammastep_off","text":""}'
+    echo '{"icon":"gammastep_off"}'
     exit
 fi
 
