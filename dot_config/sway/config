@@ -1,0 +1,29 @@
+# sway config file. Shared settings live in ~/.config/wm/; see sway(5).
+#
+# Variables set in an included file aren't visible here, so this file
+# defines the ones its own lines and the shared files use.
+set $mod Mod1
+
+# Apps run as their own systemd units, so systemd-oomd can stop one alone.
+set $app exec app2unit --
+
+include ~/.config/wm/colors
+include ~/.config/wm/common
+include ~/.config/wm/bindings
+
+# System settings: the systemd environment, input, and the panel color profile.
+include /etc/sway/config.d/*
+
+# sway only: uwsm ends the session, so session units stop in order.
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway? This ends your Wayland session.' -B 'Yes, exit sway' 'uwsm stop'
+
+# Cycle through workspaces with mouse (X buttons 10 and 11).
+bindsym --whole-window BTN_FORWARD workspace next
+bindsym --whole-window BTN_BACK workspace prev
+
+# Assign mpv to workspace 4 and focus
+assign [app_id="mpv"] 4
+for_window [app_id="mpv"] focus
+
+# Xft.dpi 144 on X.
+output * scale 1.5
