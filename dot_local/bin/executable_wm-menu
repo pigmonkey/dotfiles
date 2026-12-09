@@ -1,0 +1,11 @@
+#!/bin/sh
+# Run a menu with the window manager's key bindings paused, so keys like
+# Alt+3 in rofi-pass reach the menu. sway runs its bindings even while rofi
+# has the keyboard, so it waits in an empty "menu" mode; i3 lets rofi grab the
+# keyboard, so there this just runs the command.
+[ -n "$SWAYSOCK" ] || exec "$@"
+
+trap 'swaymsg -q mode default' EXIT
+trap 'exit 143' TERM INT HUP
+swaymsg -q mode menu
+"$@"

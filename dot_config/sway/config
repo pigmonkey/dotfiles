@@ -21,6 +21,12 @@ include /etc/sway/config.d/*
 # sway only: uwsm ends the session, so session units stop in order.
 bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit sway? This ends your Wayland session.' -B 'Yes, exit sway' 'uwsm stop'
 
+# No bindings, so keys reach the open menu; wm-menu enters and leaves it.
+# Alt+Shift+Escape recovers if a menu ever leaves sway here.
+mode "menu" {
+    bindsym $mod+Shift+Escape mode default
+}
+
 # Cycle through workspaces with mouse (X buttons 10 and 11).
 bindsym --whole-window BTN_FORWARD workspace next
 bindsym --whole-window BTN_BACK workspace prev

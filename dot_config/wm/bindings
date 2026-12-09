@@ -59,7 +59,7 @@ bindsym $super+space exec --no-startup-id rofi -show run -run-command 'app2unit 
 bindsym $mod+Tab exec --no-startup-id rofi -show window
 
 # Launch password manager
-bindsym $super+p exec --no-startup-id pass-menu
+bindsym $super+p exec --no-startup-id wm-menu pass-menu
 
 # Network menu
 bindsym $super+n exec --no-startup-id networkmanager_dmenu
