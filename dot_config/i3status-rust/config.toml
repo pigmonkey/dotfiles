@@ -139,8 +139,10 @@ command_state = "idle-lock status"
 command_on = "idle-lock on"
 command_off = "idle-lock off"
 state_on = "good"
-state_off = "critical"
+state_off = "warning"
 interval = 5
+[block.theme_overrides]
+warning_fg = { link = "critical_fg" }
 
 [[block]]
 block = "battery"
