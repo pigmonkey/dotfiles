@@ -6,11 +6,21 @@
 icons = "none"
 
 [icons.overrides]
-toggle_on = "LOCK"
-toggle_off = "NOLOCK"
-# Nerd Font Material Design icons (ttf-nerd-fonts-symbols-mono), as in
-# i3status-rust's material-nf set: speaker by level, microphone, crossed out
-# when muted.
+# Nerd Font Material Design icons, from ttf-nerd-fonts-symbols-mono. Lists
+# run from low to high level. Icons only some states need (wifi or ethernet
+# down, battery held at the charge limit) are written into those formats.
+toggle_on = "\U000f033e"         # lock: idle locking on
+toggle_off = "\U000f033f"        # lock_open
+cogs = "\U000f061a"              # chip: load
+mail = "\U000f01ee"              # email
+net_wired = "\U000f0201"         # ethernet_cable
+net_vpn = "\U000f0582"           # vpn
+net_wireless = ["\U000f092f", "\U000f091f", "\U000f0922", "\U000f0925", "\U000f0928"]
+backlight = ["\U000f00de", "\U000f00df", "\U000f00e0"]  # brightness_5..7
+bat = ["\U000f007a", "\U000f007b", "\U000f007c", "\U000f007d", "\U000f007e",
+       "\U000f007f", "\U000f0080", "\U000f0081", "\U000f0082", "\U000f0079"]
+bat_charging = "\U000f0084"
+bat_not_available = "\U000f0091"
 volume = ["\U000f057f", "\U000f0580", "\U000f057e"]
 volume_muted = "\U000f075f"
 microphone = ["\U000f036c", "\U000f036c", "\U000f036c"]
@@ -22,15 +32,16 @@ theme = "tinty"
 # Mail stuck in the msmtp queue; hidden when empty.
 [[block]]
 block = "custom"
-command = '''n=$(find ~/.msmtp.queue -name '*.mail' 2>/dev/null | wc -l); if [ "$n" -gt 0 ]; then printf '{"text":"msmtpq: %s","state":"Critical"}\n' "$n"; else echo '{"text":""}'; fi'''
+command = '''n=$(find ~/.msmtp.queue -name '*.mail' 2>/dev/null | wc -l); if [ "$n" -gt 0 ]; then printf '{"icon":"mail","text":"%s","state":"Critical"}\n' "$n"; else echo '{"text":""}'; fi'''
 json = true
+format = " $icon $text "
 hide_when_empty = true
 interval = 30
 
 # Load per CPU thread: amber when nearly saturated, red when tasks queue.
 [[block]]
 block = "load"
-format = " $1m.eng(w:4) "
+format = " $icon $1m.eng(w:4) "
 info = 0.8
 warning = 0.8
 critical = 1.0
@@ -38,20 +49,20 @@ critical = 1.0
 [[block]]
 block = "net"
 device = "wlp1s0"
-format = " W: ($signal_strength at $ssid) $ip "
-missing_format = " W: down "
-inactive_format = " W: down "
+format = " $icon $ssid $ip "
+missing_format = " \U000f092e "   # wifi_strength_off_outline
+inactive_format = " \U000f092e "
 
 [[block]]
 block = "net"
 device = "eth0"
-format = " E: $ip "
-missing_format = " E: down "
-inactive_format = " E: down "
+format = " $icon $ip "
+missing_format = " \U000f0202 "   # ethernet_cable_off
+inactive_format = " \U000f0202 "
 
 [[block]]
 block = "backlight"
-format = " ☼: $brightness "
+format = " $icon $brightness "
 missing_format = ""
 
 # Click to mute, scroll to change, right-click for the mixer. Muted shows a
@@ -102,11 +113,12 @@ interval = 5
 
 [[block]]
 block = "battery"
-format = " ⚡ BAT $percentage {$time |}"
-charging_format = " ⚇  CHR $percentage {$time |}"
-full_format = " ☻ FULL $percentage "
-not_charging_format = " IDLE $percentage "
-missing_format = " No battery "
+format = " $icon $percentage{ $time|} "
+charging_format = " $icon $percentage{ $time|} "
+full_format = " $icon $percentage "
+# Held at the charge limit on AC: power_plug.
+not_charging_format = " \U000f06a5 $percentage "
+missing_format = " $icon "
 good = 100
 info = 100
 warning = 20
