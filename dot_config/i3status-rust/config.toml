@@ -50,12 +50,19 @@ info = 0.8
 warning = 0.8
 critical = 1.0
 
+# Network items: left- or right-click for the network menu.
 [[block]]
 block = "net"
 device = "wlp1s0"
 format = " $icon {$ssid|?} {$ip|$ipv6} "
 missing_format = " \U000f092e "   # wifi_strength_off_outline
 inactive_format = " \U000f092e "
+[[block.click]]
+button = "left"
+cmd = "networkmanager_dmenu"
+[[block.click]]
+button = "right"
+cmd = "networkmanager_dmenu"
 
 [[block]]
 block = "net"
@@ -63,6 +70,12 @@ device = "eth0"
 format = " $icon {$ip|$ipv6} "
 missing_format = " \U000f0202 "   # ethernet_cable_off
 inactive_format = " \U000f0202 "
+[[block.click]]
+button = "left"
+cmd = "networkmanager_dmenu"
+[[block.click]]
+button = "right"
+cmd = "networkmanager_dmenu"
 
 [[block]]
 block = "backlight"
