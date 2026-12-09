@@ -51,6 +51,10 @@ bind-key -T copy-mode-vi 'y' send -X copy-pipe-and-cancel "clip"
 
 # Allow nested tmux to add a paste buffer.
 set -s set-clipboard on
+
+# The server outlives sessions (tmux.service), so each new session takes
+# sway's socket from the client, like WAYLAND_DISPLAY.
+set -ga update-environment SWAYSOCK
 {{- end }}
 
 # Set titles

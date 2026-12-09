@@ -1,0 +1,12 @@
+# The tmux server, outside any graphical session, so sessions outlive logout
+# (with lingering) and switching between desktop environments. -D runs it in
+# the foreground and keeps it running with no sessions.
+[Unit]
+Description=tmux server
+
+[Service]
+ExecStart=/usr/bin/tmux -D
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

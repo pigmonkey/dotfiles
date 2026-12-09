@@ -19,7 +19,7 @@ include ~/.config/wm/bindings
 bindsym $mod+Shift+r restart
 
 # exit i3 (logs you out of your X session)
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'systemctl --user stop xsession.target; systemctl --user unset-environment DISPLAY XAUTHORITY; i3-msg exit'"
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
 
 # Cycle through workspaces with mouse.
 bindsym --whole-window button10 workspace next

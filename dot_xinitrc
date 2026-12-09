@@ -6,4 +6,9 @@
 [ -f /etc/xprofile ] && source /etc/xprofile
 [ -f ~/.xprofile ] && source ~/.xprofile
 
-exec i3
+i3
+
+# However i3 ended, end the systemd session with it, so the next session starts
+# clean.
+systemctl --user stop graphical-session.target
+systemctl --user unset-environment DISPLAY XAUTHORITY
