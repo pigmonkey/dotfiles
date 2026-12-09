@@ -1,0 +1,34 @@
+#!/bin/sh
+# gammastep in the status bar. Bare: print i3status-rust JSON, the period's
+# icon and current temperature, or the off icon. toggle: start or stop it.
+# gammastep-run (spark) holds the temperatures and location.
+unit=gammastep.service
+
+case $1 in
+    toggle)
+        if systemctl --user --quiet is-active "$unit"; then
+            exec systemctl --user stop "$unit"
+        else
+            exec systemctl --user start "$unit"
+        fi
+        ;;
+    "") ;;
+    *)
+        echo "usage: gammastep-bar [toggle]" >&2
+        exit 2
+        ;;
+esac
+
+if ! systemctl --user --quiet is-active "$unit"; then
+    echo '{"icon":"gammastep_off","text":""}'
+    exit
+fi
+
+out=$(timeout 5 gammastep-run -p 2>&1)
+temp=$(printf '%s\n' "$out" | sed -n 's/.*Color temperature: //p')
+case $(printf '%s\n' "$out" | sed -n 's/.*Period: //p') in
+    Daytime) icon=gammastep_day ;;
+    Night) icon=gammastep_night ;;
+    *) icon=gammastep_dusk ;;
+esac
+printf '{"icon":"%s","text":"%s"}\n' "$icon" "$temp"

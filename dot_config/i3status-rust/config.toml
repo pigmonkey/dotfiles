@@ -25,6 +25,10 @@ volume = ["\U000f057f", "\U000f0580", "\U000f057e"]
 volume_muted = "\U000f075f"
 microphone = ["\U000f036c", "\U000f036c", "\U000f036c"]
 microphone_muted = "\U000f036d"
+gammastep_day = "\U000f0599"     # weather_sunny
+gammastep_night = "\U000f0594"   # weather_night
+gammastep_dusk = "\U000f059a"    # weather_sunset
+gammastep_off = "\U000f14e4"     # weather_sunny_off
 
 [theme]
 theme = "tinty"
@@ -64,6 +68,19 @@ inactive_format = " \U000f0202 "
 block = "backlight"
 format = " $icon $brightness "
 missing_format = ""
+
+# gammastep: the period's icon and current temperature, or crossed out when
+# off. Click to turn it on or off.
+[[block]]
+block = "custom"
+command = "gammastep-bar"
+json = true
+format = " $icon $text "
+interval = 60
+[[block.click]]
+button = "left"
+cmd = "gammastep-bar toggle"
+update = true
 
 # Click to mute, scroll to change, right-click for the mixer. Muted shows a
 # red crossed-out icon.
