@@ -49,14 +49,14 @@ critical = 1.0
 [[block]]
 block = "net"
 device = "wlp1s0"
-format = " $icon $ssid $ip "
+format = " $icon {$ssid|?} {$ip|$ipv6} "
 missing_format = " \U000f092e "   # wifi_strength_off_outline
 inactive_format = " \U000f092e "
 
 [[block]]
 block = "net"
 device = "eth0"
-format = " $icon $ip "
+format = " $icon {$ip|$ipv6} "
 missing_format = " \U000f0202 "   # ethernet_cable_off
 inactive_format = " \U000f0202 "
 
