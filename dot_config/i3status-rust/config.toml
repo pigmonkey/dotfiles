@@ -83,13 +83,15 @@ format = " $icon $brightness "
 missing_format = ""
 
 # gammastep: the period's icon and current temperature, or crossed out when
-# off. Click to turn it on or off.
+# off. Click to turn it on or off. gammastep-fullscreen sends SIGRTMIN+1 to
+# refresh it.
 [[block]]
 block = "custom"
 command = "gammastep-bar"
 json = true
 format = " $icon{ $text|} "
 interval = 60
+signal = 1
 [[block.click]]
 button = "left"
 cmd = "gammastep-bar toggle"
