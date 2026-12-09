@@ -3,21 +3,23 @@
 # connected. The internal panel matches by name, monitors by make, model and
 # serial (see swaymsg -t get_outputs).
 # Scale 1.5 matches Xft.dpi 144 on X.
+# kanshi only changes what a profile names, so each profile sets the panel's
+# rotation; otherwise portrait's would persist.
 
 profile home {
-    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5 transform normal
     output "* XV275K P3 *" enable mode 3840x2160@60Hz position 1920,0 scale 1.5
     exec notify-send -i display "Display profile:" home
 }
 
 profile office {
-    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5 transform normal
     output "* DELL U2723QE 9M27N04" enable mode 3840x2160@60Hz position 1920,0 scale 1.5
     exec notify-send -i display "Display profile:" office
 }
 
 profile mobile {
-    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5 transform normal
     exec notify-send -i display "Display profile:" mobile
 }
 
