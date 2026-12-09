@@ -1,281 +1,29 @@
-# i3 config file (v4)
+# i3 config file (v4). Shared settings live in ~/.config/wm/; see
+# http://i3wm.org/docs/userguide.html for a complete reference.
 #
-# Please see http://i3wm.org/docs/userguide.html for a complete reference!
-#
+# Variables set in an included file aren't visible here, so this file
+# defines the ones its own lines and the shared files use.
 set $mod Mod1
 
 # Apps run as their own systemd units, so systemd-oomd can stop one alone.
 set $app exec app2unit --
 
-# Include shared key bindings. Variables set there aren't visible here.
-include ~/.config/i3/bindings
+include ~/.config/wm/colors
+include ~/.config/wm/common
+include ~/.config/wm/bindings
 
-# Colors from X resource database, with gruvbox-dark fallback.
-set_from_resource $base00 i3wm.color0  #282828
-set_from_resource $base01 i3wm.color18 #3c3836
-set_from_resource $base02 i3wm.color19 #504945
-set_from_resource $base03 i3wm.color8  #665c54
-set_from_resource $base04 i3wm.color20 #bdae93
-set_from_resource $base05 i3wm.color7  #d5c4a1
-set_from_resource $base06 i3wm.color21 #ebdbb2
-set_from_resource $base07 i3wm.color15 #fbf1c7
-set_from_resource $base08 i3wm.color1  #fb4934
-set_from_resource $base09 i3wm.color16 #fe8019
-set_from_resource $base0A i3wm.color3  #fabd2f
-set_from_resource $base0B i3wm.color2  #b8bb26
-set_from_resource $base0C i3wm.color6  #8ec07c
-set_from_resource $base0D i3wm.color4  #83a598
-set_from_resource $base0E i3wm.color5  #d3869b
-set_from_resource $base0F i3wm.color17 #d65d0e
+# i3 only: sway has no restart, ends sessions through uwsm, and names mouse
+# buttons and Wayland windows differently.
 
-# Font for window titles. Will also be used by the bar unless a different font
-# is used in the bar {} block below. ISO 10646 = Unicode
-font pango:PragmataPro Liga 12
-
-# Use Mouse+$mod to drag floating windows to their wanted position
-floating_modifier $mod
-
-# start a terminal
-bindsym $mod+Return $app $TERMINAL
-
-# kill focused window
-bindsym $mod+Shift+q kill
-
-# change focus
-bindsym $mod+h focus left
-bindsym $mod+j focus down
-bindsym $mod+k focus up
-bindsym $mod+l focus right
-
-# alternatively, you can use the cursor keys:
-bindsym $mod+Left focus left
-bindsym $mod+Down focus down
-bindsym $mod+Up focus up
-bindsym $mod+Right focus right
-
-# move focused window
-bindsym $mod+Shift+h move left
-bindsym $mod+Shift+j move down
-bindsym $mod+Shift+k move up
-bindsym $mod+Shift+l move right
-
-# alternatively, you can use the cursor keys:
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
-
-# split in horizontal orientation
-bindsym $mod+n split h
-
-# split in vertical orientation
-bindsym $mod+v split v
-
-# enter fullscreen mode for the focused container
-bindsym $mod+f fullscreen
-
-# change container layout (stacked, tabbed, toggle split)
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
-
-# toggle tiling / floating
-bindsym $mod+Shift+space floating toggle
-
-# change focus between tiling / floating windows
-bindsym $mod+space focus mode_toggle
-
-# focus the parent container
-bindsym $mod+a focus parent
-
-# focus the child container
-#bindsym $mod+d focus child
-
-# switch to workspace
-bindsym $mod+1 workspace 1
-bindsym $mod+2 workspace 2
-bindsym $mod+3 workspace 3
-bindsym $mod+4 workspace 4
-bindsym $mod+5 workspace 5
-bindsym $mod+6 workspace 6
-bindsym $mod+7 workspace 7
-bindsym $mod+8 workspace 8
-bindsym $mod+9 workspace 9
-bindsym $mod+0 workspace 10
-
-# move focused container to workspace
-bindsym $mod+Shift+1 move container to workspace 1
-bindsym $mod+Shift+2 move container to workspace 2
-bindsym $mod+Shift+3 move container to workspace 3
-bindsym $mod+Shift+4 move container to workspace 4
-bindsym $mod+Shift+5 move container to workspace 5
-bindsym $mod+Shift+6 move container to workspace 6
-bindsym $mod+Shift+7 move container to workspace 7
-bindsym $mod+Shift+8 move container to workspace 8
-bindsym $mod+Shift+9 move container to workspace 9
-bindsym $mod+Shift+0 move container to workspace 10
-
-# move current workspace to different output
-bindsym $mod+x move workspace to output right
-
-# mark windows
-# https://gist.github.com/kLabz/23d793d517f18b15c8d77b51b232e6ce
-set $mode_focus Focus: (Shift+1~0) Mark ⋅ (1~0) Focus ⋅ (Ctrl+1~0) Clear ⋅ (a) Create custom ⋅ (g) Focus custom ⋅ (c) Clear custom
-mode "$mode_focus" {
-    # Keybindings for custom marks
-    bindsym a exec i3-input -F 'mark %s' -P 'Mark name: '
-    bindsym g exec i3-input -F '[con_mark=%s] focus' -P 'Go to mark: '
-    bindsym c exec i3-input -F 'unmark %s' -P 'Clear mark: '
-
-    # Assign marks to keys 1-10
-    bindsym Shift+1 mark mark1
-    bindsym Shift+2 mark mark2
-    bindsym Shift+3 mark mark3
-    bindsym Shift+4 mark mark4
-    bindsym Shift+5 mark mark5
-    bindsym Shift+6 mark mark6
-    bindsym Shift+7 mark mark7
-    bindsym Shift+8 mark mark8
-    bindsym Shift+9 mark mark9
-    bindsym Shift+0 mark mark0
-
-    # Jump to clients marked 1-10
-    bindsym 1 [con_mark="mark1"] focus
-    bindsym 2 [con_mark="mark2"] focus
-    bindsym 3 [con_mark="mark3"] focus
-    bindsym 4 [con_mark="mark4"] focus
-    bindsym 5 [con_mark="mark5"] focus
-    bindsym 6 [con_mark="mark6"] focus
-    bindsym 7 [con_mark="mark7"] focus
-    bindsym 8 [con_mark="mark8"] focus
-    bindsym 9 [con_mark="mark9"] focus
-    bindsym 0 [con_mark="mark0"] focus
-
-    # Clear marks 1-10
-    bindsym Control+1 unmark mark1
-    bindsym Control+2 unmark mark2
-    bindsym Control+3 unmark mark3
-    bindsym Control+4 unmark mark4
-    bindsym Control+5 unmark mark5
-    bindsym Control+6 unmark mark6
-    bindsym Control+7 unmark mark7
-    bindsym Control+8 unmark mark8
-    bindsym Control+9 unmark mark9
-    bindsym Control+0 unmark mark0
-
-    # Exit to the default mode
-    bindsym Return mode "default"
-    bindsym Escape mode "default"
-    bindsym $mod+m mode "default"
-}
-bindsym $mod+m mode "$mode_focus"
-
-# reload the configuration file
-bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
+
 # exit i3 (logs you out of your X session)
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'systemctl --user stop xsession.target; systemctl --user unset-environment DISPLAY XAUTHORITY; i3-msg exit'"
-
-# resize window (you can also use the mouse for that)
-mode "resize" {
-        # These bindings trigger as soon as you enter the resize mode
-
-        # Pressing left will shrink the window’s width.
-        # Pressing right will grow the window’s width.
-        # Pressing up will shrink the window’s height.
-        # Pressing down will grow the window’s height.
-        bindsym h           resize shrink width 5 px or 5 ppt
-        bindsym j           resize grow height 5 px or 5 ppt
-        bindsym k           resize shrink height 5 px or 5 ppt
-        bindsym l           resize grow width 5 px or 5 ppt
-
-        # same bindings, but for the arrow keys
-        bindsym Left        resize shrink width 5 px or 5 ppt
-        bindsym Down        resize grow height 5 px or 5 ppt
-        bindsym Up          resize shrink height 5 px or 5 ppt
-        bindsym Right       resize grow width 5 px or 5 ppt
-
-        # back to normal: Enter or Escape
-        bindsym Return mode "default"
-        bindsym Escape mode "default"
-}
-
-bindsym $mod+r mode "resize"
-
-# Start i3bar to display a workspace bar, with i3status-rust's blocks.
-bar {
-    status_command  i3status-rs
-    position        top
-    padding         0 0
-    colors {
-        background $base00
-        separator  $base01
-        statusline $base04
-
-        # State             Border  BG      Text
-        focused_workspace   $base05 $base0D $base00
-        active_workspace    $base05 $base03 $base00
-        inactive_workspace  $base03 $base01 $base05
-        urgent_workspace    $base08 $base08 $base00
-        binding_mode        $base00 $base0A $base00
-    }
-}
-
-# Automatic workspace switching back-and-forth.
-workspace_auto_back_and_forth yes
-
-# Make the currently focused window a scratchpad
-bindsym $mod+Shift+minus move scratchpad
-
-# Show the first scratchpad window
-bindsym $mod+minus scratchpad show
-
-# Window focus should not follow mouse
-focus_follows_mouse no
 
 # Cycle through workspaces with mouse.
 bindsym --whole-window button10 workspace next
 bindsym --whole-window button11 workspace prev
-
-# Show taskwarrior tasks.
-for_window [title="^taskwin$"] floating enable
-bindsym $mod+t $app $TERMINAL --title=taskwin -e ~/bin/display_tasks.sh
-
-# Float pinit windows
-for_window [title="^pinit$"] floating enable
-
-# Float pinentry windows
-for_window [title="^pinentry$"] floating enable
-
-# Float asoundconf-gtk windows
-for_window [title="^Default Sound Card$"] floating enable
-
-# Float pavucontrol windows
-for_window [title="^Volume Control$"] floating enable
-
-# float qcode windows
-for_window [title="^qcode$"] floating enable
-
-# float showme windows
-for_window [title="^showme$"] floating enable
-
-# float qalculate windows
-for_window [title="^qalculate-gtk$"] floating enable
-#
-# float edit_text windows
-for_window [title="^edit_text$"] floating enable
-
-# Window colors         Border  BG      Text    Indicator Child Border
-client.focused          $base05 $base0D $base00 $base0D $base0C
-client.focused_inactive $base01 $base01 $base05 $base03 $base01
-client.unfocused        $base01 $base00 $base05 $base01 $base01
-client.urgent           $base08 $base08 $base00 $base08 $base08
-client.placeholder      $base00 $base00 $base05 $base00 $base00
-client.background       $base07
-
-# Hide borders adjacent to screen edges
-hide_edge_borders both
 
 # Assign MPV to workspace 4 and focus
 assign [class="mpv"] 4

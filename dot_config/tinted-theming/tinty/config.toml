@@ -43,7 +43,7 @@ hook = 'cp -f "$TINTY_THEME_FILE_PATH" "$HOME/.config/kitty/colors.conf"; pkill 
 name = "xresources"
 path = "https://github.com/tinted-theming/tinted-xresources"
 themes-dir = "xresources"
-hook = 'mkdir -p "$HOME/.config/x"; cp -f "$TINTY_THEME_FILE_PATH" "$HOME/.config/x/colors.Xresources"; xrdb -merge "$HOME/.Xresources" 2>/dev/null && i3-msg -q reload 2>/dev/null || true'
+hook = 'mkdir -p "$HOME/.config/x"; cp -f "$TINTY_THEME_FILE_PATH" "$HOME/.config/x/colors.Xresources"; xrdb -merge "$HOME/.Xresources" 2>/dev/null || true'
 
 [[items]]
 name = "rofi"

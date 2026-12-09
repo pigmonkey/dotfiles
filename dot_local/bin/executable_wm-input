@@ -1,0 +1,20 @@
+#!/bin/sh
+# Prompt for one string and run a window manager command with it.
+#
+#   wm-input PROMPT COMMAND    COMMAND's %s becomes the answer
+#
+# i3 has its own prompt, i3-input; sway has none, so rofi asks instead.
+
+if [ $# -ne 2 ]; then
+    echo "usage: wm-input PROMPT COMMAND" >&2
+    exit 2
+fi
+
+if [ -z "$WAYLAND_DISPLAY" ]; then
+    exec i3-input -F "$2" -P "$1"
+fi
+
+answer=$(rofi -dmenu -p "$1" < /dev/null) || exit 0
+[ -n "$answer" ] || exit 0
+# shellcheck disable=SC2059 # COMMAND is the format, as with i3-input -F.
+exec swaymsg "$(printf "$2" "$answer")"

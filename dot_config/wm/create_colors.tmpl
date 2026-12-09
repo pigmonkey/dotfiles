@@ -1,0 +1,14 @@
+{{- /* Seeds the window manager colours tinty-hook-misc rewrites live on every
+       theme switch. Only created if absent (create_), so the hook stays the
+       sole writer afterwards. Keep the two in step, so a fresh install
+       matches a theme switch. Palettes: tinted-theming base16 gruvbox
+       dark-medium and light-soft. */ -}}
+{{- $variant := includeTemplate "tinty-variant" . -}}
+{{- $p := list "#282828" "#3c3836" "#504945" "#665c54" "#bdae93" "#d5c4a1" "#ebdbb2" "#fbf1c7" "#fb4934" "#fe8019" "#fabd2f" "#b8bb26" "#8ec07c" "#83a598" "#d3869b" "#d65d0e" -}}
+{{- if eq $variant "light" -}}
+{{- $p = list "#f2e5bc" "#ebdbb2" "#d5c4a1" "#bdae93" "#665c54" "#504945" "#3c3836" "#282828" "#9d0006" "#af3a03" "#b57614" "#79740e" "#427b58" "#076678" "#8f3f71" "#d65d0e" -}}
+{{- end -}}
+# Written by tinty-hook-misc. Overwritten on every theme switch.
+{{ range $i, $n := list "00" "01" "02" "03" "04" "05" "06" "07" "08" "09" "0A" "0B" "0C" "0D" "0E" "0F" -}}
+set $base{{ $n }} {{ index $p $i }}
+{{ end -}}

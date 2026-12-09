@@ -3,10 +3,25 @@
 #
 #   idle-lock status   print "on" if idle locking is active, else nothing
 #   idle-lock on|off
+#
+# X: the screensaver and DPMS timers. Wayland: the swayidle-idle unit.
 
 case "$1" in
-    status) xset q | grep -q 'DPMS is Enabled' && echo on; exit 0 ;;
-    on) xset +dpms s on ;;
-    off) xset -dpms s off ;;
+    status|on|off) ;;
     *) echo "usage: idle-lock status | on | off" >&2; exit 2 ;;
 esac
+
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    unit=swayidle-idle.service
+    case "$1" in
+        status) systemctl --user is-active --quiet "$unit" && echo on; exit 0 ;;
+        on) exec systemctl --user start "$unit" ;;
+        off) exec systemctl --user stop "$unit" ;;
+    esac
+else
+    case "$1" in
+        status) xset q | grep -q 'DPMS is Enabled' && echo on; exit 0 ;;
+        on) exec xset +dpms s on ;;
+        off) exec xset -dpms s off ;;
+    esac
+fi

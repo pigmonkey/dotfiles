@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 # Recolour applications that base16 templates do not serve.
 #
-# btop, i3status-rust and dunst are handled here for *live* switching, but
-# chezmoi also writes their colours from tinty's current_scheme file:
+# btop, i3status-rust, dunst and the window manager colours are handled here
+# for *live* switching, but chezmoi also writes their colours from tinty's
+# current_scheme file:
 # - btop.conf is a full template, so if the two disagree, chezmoi apply prompts.
-# - dunst and i3status-rust colours are create_ templates, written only when
-#   absent, so they never prompt; keep them in step so a fresh install matches.
+# - The others are create_ templates, written only when absent, so they never
+#   prompt; keep them in step so a fresh install matches.
 # bat is deliberately absent: BAT_THEME is exported by the shell instead.
 set -u
 
@@ -74,6 +75,20 @@ case "$TINTY_SCHEME_SLUG:$contrast" in
         printf 'colorscheme base16-%s\n' "$TINTY_SCHEME_SLUG" > "$vimbg"
         ;;
 esac
+
+# Window manager colours for i3 and sway, included by both configs. These must
+# stay in step with dot_config/wm/create_colors.tmpl, which seeds the
+# identical file.
+if [ -d "$HOME/.config/wm" ]; then
+    {
+        printf '# Written by tinty-hook-misc. Overwritten on every theme switch.\n'
+        for n in 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F; do
+            printf 'set %s %s\n' "\$base$n" "$(hex "BASE$n")"
+        done
+    } > "$HOME/.config/wm/colors"
+    i3-msg -q reload 2>/dev/null || true
+    swaymsg -q reload 2>/dev/null || true
+fi
 
 # dunst. These values must stay in step with
 # dot_config/dunst/dunstrc.d/create_90-colors.conf.tmpl, which seeds the
