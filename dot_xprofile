@@ -1,4 +1,0 @@
-# Restore the desktop background.
-if [ -f ~/.fehbg ]; then
-    sh ~/.fehbg &
-fi
