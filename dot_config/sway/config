@@ -11,6 +11,10 @@ include ~/.config/wm/colors
 include ~/.config/wm/common
 include ~/.config/wm/bindings
 
+# The shared bar (bar-0, from wm/common). swaybar alone searches only the
+# hicolor theme for tray icons; udiskie's are in Adwaita.
+bar bar-0 icon_theme Adwaita
+
 # System settings: the systemd environment, input, and the panel color profile.
 include /etc/sway/config.d/*
 
