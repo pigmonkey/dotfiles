@@ -18,7 +18,8 @@ general {
 
 order += "msmtpq"
 order += "backlight"
-order += "volume master"
+order += "volume_status"
+order += "volume_status mic"
 order += "wireless wlp1s0"
 order += "ethernet eth0"
 order += "battery 1"
@@ -69,9 +70,17 @@ load {
         max_threshold = "10"
 }
 
-volume master {
-    format = "♪: %volume"
-    device = "default"
-    mixer = "Master"
-    mixer_idx = 0
+volume_status {
+    command = "pactl"
+    format = "♪: {percentage}%"
+    format_muted = "♪: muted"
+    on_click 3 = "exec app2unit -- pavucontrol"
+}
+
+volume_status mic {
+    command = "pactl"
+    is_input = true
+    format = "mic: {percentage}%"
+    format_muted = "mic: muted"
+    on_click 3 = "exec app2unit -- pavucontrol"
 }

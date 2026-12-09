@@ -6,20 +6,21 @@ set $super Mod4
 #########
 
 # Toggle mute
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+bindsym XF86AudioMute exec --no-startup-id volume mute
 
-# Toggle mic mute
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle
+# Toggle mic mute: Shift+mute
+bindsym Shift+XF86AudioMute exec --no-startup-id volume mic mute
+bindsym XF86AudioMicMute exec --no-startup-id volume mic mute
 
 # Change volume
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2%
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2%
-bindsym $super+k exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +2%
-bindsym $super+j exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -2%
+bindsym XF86AudioRaiseVolume exec --no-startup-id volume +2%
+bindsym XF86AudioLowerVolume exec --no-startup-id volume -2%
+bindsym $super+k exec --no-startup-id volume +2%
+bindsym $super+j exec --no-startup-id volume -2%
 
 # Change volume, chunky
-bindsym $super+Shift+k exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10%
-bindsym $super+Shift+j exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10%
+bindsym $super+Shift+k exec --no-startup-id volume +10%
+bindsym $super+Shift+j exec --no-startup-id volume -10%
 
 # Toggle mpd
 bindsym $super+0 exec --no-startup-id mpc -q toggle
