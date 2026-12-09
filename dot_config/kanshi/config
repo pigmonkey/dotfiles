@@ -1,0 +1,31 @@
+# Monitor profiles for Wayland sessions, matching ~/.config/autorandr.
+# kanshi applies the first profile whose outputs exactly match those
+# connected. The internal panel matches by name, monitors by make, model and
+# serial (see swaymsg -t get_outputs).
+# Scale 1.5 matches Xft.dpi 144 on X.
+
+profile home {
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5
+    output "* XV275K P3 *" enable mode 3840x2160@60Hz position 1920,0 scale 1.5
+    exec notify-send -i display "Display profile:" home
+}
+
+profile office {
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5
+    output "* DELL U2723QE 9M27N04" enable mode 3840x2160@60Hz position 1920,0 scale 1.5
+    exec notify-send -i display "Display profile:" office
+}
+
+profile mobile {
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5
+    exec notify-send -i display "Display profile:" mobile
+}
+
+# mobile rotated right, for reading. It matches the same screen as mobile, so
+# kanshi never picks it itself: kanshictl switch portrait
+# kanshi's transform turns anticlockwise (Wayland's convention), so 270 turns
+# the screen right.
+profile portrait {
+    output eDP-1 enable mode 2880x1920@120Hz position 0,0 scale 1.5 transform 270
+    exec notify-send -i display "Display profile:" portrait
+}
