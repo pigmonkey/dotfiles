@@ -37,6 +37,7 @@ config.bind("z0", "zoom 100")
 
 # Set default font.
 c.fonts.default_family = "PragmataPro Liga"
+c.fonts.default_size = "12pt"
 
 # Launch inspector.
 config.bind("x", "devtools bottom")
