@@ -1,0 +1,9 @@
+{{- /* Seeds the GTK theme tinty-hook-misc rewrites on every theme switch.
+       Only created if absent (create_), so the hook stays the sole writer
+       afterwards. Keep the two in step, so a fresh install matches a theme
+       switch. */ -}}
+{{- $variant := includeTemplate "tinty-variant" . -}}
+# Written by tinty-hook-misc. Overwritten on every theme switch.
+[Settings]
+gtk-theme-name=adw-gtk3{{ if eq $variant "dark" }}-dark{{ end }}
+gtk-application-prefer-dark-theme={{ eq $variant "dark" }}

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Recolour applications that base16 templates do not serve.
 #
-# btop, i3status-rust, dunst and the window manager colours are handled here
-# for *live* switching, but chezmoi also writes their colours from tinty's
+# btop, i3status-rust, dunst, GTK and the window manager colours are handled
+# here for *live* switching, but chezmoi also writes their colours from tinty's
 # current_scheme file:
 # - btop.conf is a full template, so if the two disagree, chezmoi apply prompts.
 # - The others are create_ templates, written only when absent, so they never
@@ -121,6 +121,28 @@ if [ -d "$HOME/.config/dunst" ]; then
     frame_color = "$(hex BASE00)"
 EOF
     dunstctl reload 2>/dev/null || true
+fi
+
+# GTK. settings.ini must stay in step with
+# dot_config/gtk-3.0/create_settings.ini.tmpl, which seeds the identical file.
+# GTK3 on X11 reads settings.ini at start, so running apps under i3 keep their
+# theme. On Wayland, GTK3 reads gtk-theme from GSettings and switches live;
+# libadwaita apps and browsers follow color-scheme through the portal.
+if [ "$variant" = "dark" ]; then
+    gtk_theme="adw-gtk3-dark"; prefer_dark=true
+else
+    gtk_theme="adw-gtk3"; prefer_dark=false
+fi
+mkdir -p "$HOME/.config/gtk-3.0"
+cat > "$HOME/.config/gtk-3.0/settings.ini" <<EOF
+# Written by tinty-hook-misc. Overwritten on every theme switch.
+[Settings]
+gtk-theme-name=$gtk_theme
+gtk-application-prefer-dark-theme=$prefer_dark
+EOF
+if command -v gsettings > /dev/null 2>&1; then
+    gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" || true
+    gsettings set org.gnome.desktop.interface color-scheme "prefer-$variant" || true
 fi
 
 # zulip-term expects an underscored theme name.
