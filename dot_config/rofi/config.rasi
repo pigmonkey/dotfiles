@@ -1,4 +1,6 @@
 configuration {
     font: "PragmataPro Liga 12";
+    // ROFI_DPI comes from ~/.xinitrc.
+    dpi: env(ROFI_DPI, -1);
 }
 @theme "theme.rasi"

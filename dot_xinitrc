@@ -3,6 +3,9 @@
 # Load X resources before the session starts, so programs read Xft.dpi.
 [ -f ~/.Xresources ] && xrdb -merge ~/.Xresources
 
+# rofi ignores Xft.dpi. Match it here. Under sway, output scaling covers rofi.
+export ROFI_DPI=144
+
 [ -f /etc/xprofile ] && source /etc/xprofile
 [ -f ~/.xprofile ] && source ~/.xprofile
 
