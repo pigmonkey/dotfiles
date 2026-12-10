@@ -93,7 +93,7 @@ bindsym $super+q exec --no-startup-id qcode
 bindsym $super+XF86Explorer exec --no-startup-id systemctl sleep
 
 # Visual window focus
-bindsym $super+f exec --no-startup-id wmfocus --font "PragmataPro Liga:72" --bgcolorcurrent "#83a598" --textcolorcurrent "#282828" --bgcolor "#282828" --textcolor "#d5c4a1" --halign center --valign center
+bindsym $super+f exec --no-startup-id wmfocus --font "PragmataPro Liga:72" --bgcolorcurrent "$base0D" --textcolorcurrent "$base00" --bgcolor "$base00" --textcolor "$base05" --halign center --valign center
 
 
 #########
