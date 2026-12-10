@@ -57,20 +57,3 @@ config.source('theme.config.py')
 # Regardless of the current theme, always use white as the default web page
 # background color.
 c.colors.webpage.bg = "#ffffff"
-
-
-def rewrite(request: qutebrowser.api.interceptor.Request):
-    """
-    Rewrite domains in URLs.
-
-    Source: http://p.cmpl.cc/10093c50
-    """
-    if request.request_url.host() == 'www.reddit.com':
-        request.request_url.setHost('old.reddit.com')
-
-        try:
-            request.redirect(request.request_url)
-        except:
-            pass
-
-qutebrowser.api.interceptor.register(rewrite)
