@@ -38,6 +38,12 @@ for_window [app_id="mpv"] focus
 # Xft.dpi 144 on X.
 output * scale 1.5
 
+# Cursor: 24 x 1.5 matches Xcursor.size 36 on X. GTK on Wayland reads
+# GSettings instead.
+seat * xcursor_theme capitaine-cursors 24
+exec_always gsettings set org.gnome.desktop.interface cursor-theme capitaine-cursors
+exec_always gsettings set org.gnome.desktop.interface cursor-size 24
+
 # A reload re-lays out outputs from this file; have kanshi reapply its profile.
 # At startup kanshi isn't running yet, so this fails harmlessly.
 exec_always kanshictl reload
