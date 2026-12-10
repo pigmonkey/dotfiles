@@ -1,0 +1,28 @@
+#!/bin/sh
+# Move photos into the library, filed by EXIF year and renamed by timestamp.
+#
+#   photo-import FILE...
+
+library="$HOME/library/pictures"
+status=0
+
+for file in "$@"; do
+    # Exif.Image.DateTime looks like "2026:07:25 12:45:06".
+    year=$(exiv2 -g Exif.Image.DateTime -Pv "$file" 2>/dev/null | cut -d: -f1)
+    case "$year" in
+    [0-9][0-9][0-9][0-9]) ;;
+    *) echo "photo-import: no EXIF date: $file" >&2; status=1; continue ;;
+    esac
+
+    dest="$library/$year/$(basename "$file")"
+    if [ -e "$dest" ]; then
+        echo "photo-import: exists: $dest" >&2
+        status=1
+        continue
+    fi
+
+    mkdir -p "$library/$year"
+    mv -v "$file" "$dest" && exiv2 -Ftv rename "$dest" || status=1
+done
+
+exit $status
