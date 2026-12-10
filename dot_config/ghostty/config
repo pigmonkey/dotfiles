@@ -1,6 +1,7 @@
 window-decoration = none
 
-font-family  = PragmataPro Liga
+font-family  = PragmataPro Mono Liga
+font-size    = 12
 font-feature = calt
 font-feature = ss13
 font-feature = ss15
