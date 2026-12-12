@@ -89,6 +89,13 @@ export RESTIC_REPOSITORY='sftp:restic:private/restic/nous'
 export RESTIC_PASSWORD_FILE="$HOME/.keys/restic"
 
 #
+# MPD
+#
+
+# Connect to the mpd unix socket.
+export MPD_HOST="$XDG_RUNTIME_DIR/mpd/socket"
+
+#
 # Misc
 #
 

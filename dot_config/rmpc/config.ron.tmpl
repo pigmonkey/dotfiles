@@ -2,7 +2,7 @@
 #![enable(unwrap_newtypes)]
 #![enable(unwrap_variant_newtypes)]
 (
-    address: "127.0.0.1:6600",
+    address: "$XDG_RUNTIME_DIR/mpd/socket",
     password: None,
     theme: None,
     cache_dir: None,
@@ -145,7 +145,7 @@
         higher_cutoff_freq: 10000, // not passed to cava if not provided
         input: (
             method: Fifo,
-            source: "/tmp/mpd.fifo",
+            source: "/run/user/{{ .chezmoi.uid }}/mpd/fifo",
             sample_rate: 44100,
             channels: 2,
             sample_bits: 16,

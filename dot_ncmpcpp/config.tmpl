@@ -4,7 +4,7 @@ user_interface = "alternative"
 playlist_display_mode = "columns"
 
 # visualizations
-visualizer_data_source = "/tmp/mpd.fifo"
+visualizer_data_source = "/run/user/{{ .chezmoi.uid }}/mpd/fifo"
 visualizer_output_name = "my_fifo"
 visualizer_in_stereo = "yes"
 visualizer_type = "spectrum"
