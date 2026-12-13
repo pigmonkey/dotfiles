@@ -11,5 +11,5 @@ configurations:
         boxes:
             -
                 mailbox: INBOX
-                onNewMail: 'mbsync havenaut'
+                onNewMail: 'mbsync havenaut:INBOX'
                 onNewMailPost: SKIP

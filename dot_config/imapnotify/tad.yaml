@@ -11,5 +11,5 @@ configurations:
         boxes:
             -
                 mailbox: INBOX
-                onNewMail: 'mbsync tad'
+                onNewMail: 'mbsync tad-inbox'
                 onNewMailPost: SKIP
