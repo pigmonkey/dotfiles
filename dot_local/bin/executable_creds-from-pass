@@ -1,0 +1,36 @@
+#!/bin/sh
+# Encrypt the secrets unattended jobs need from pass into systemd user
+# credentials. Run again after a reinstall or a password change.
+set -eu
+umask 077
+
+host=$(uname -n)
+dir=${XDG_CONFIG_HOME:-$HOME/.config}/credstore.encrypted
+mkdir -p "$dir"
+
+enc() {
+    systemd-creds --user encrypt --name="$1" - "$dir/$1"
+    echo "$1"
+}
+
+# NAME ENTRY: the entry's first line, without its newline
+put() {
+    secret=$(pass show "$2")
+    printf '%s\n' "$secret" | head -n 1 | tr -d '\n' | enc "$1"
+}
+
+put mail-havenaut-imap         "email/fastmail/$host/imap"
+put mail-havenaut-smtp         "email/fastmail/$host/smtp"
+put mail-havenaut-carddav      "email/fastmail/$host/carddav"
+put mail-havenaut-caldav       "email/fastmail/$host/caldav"
+put mail-tad-imap              "tripleaughtdesign/mail/$host/imap"
+put mail-tad-smtp              "tripleaughtdesign/mail/$host/smtp"
+put mail-tad-sendgrid-smtp     tripleaughtdesign/mail/sendgrid-smtp
+put restash-restic             "machines/$host/restic/restash"
+
+# the key on the first line, the ID on an "account_id:" line
+b2=$(pass show "machines/$host/restic/b2")
+key=$(printf '%s\n' "$b2" | head -n 1)
+id=$(printf '%s\n' "$b2" | sed -n 's/^account_id:[[:space:]]*//p')
+[ -n "$key" ] && [ -n "$id" ] || { echo "b2: missing key or account_id" >&2; exit 1; }
+printf "export B2_ACCOUNT_ID='%s'\nexport B2_ACCOUNT_KEY='%s'\n" "$id" "$key" | enc restash-b2
