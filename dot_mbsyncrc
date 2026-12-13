@@ -3,7 +3,7 @@
 ############
 
 IMAPAccount havenaut
-    Host mail.messagingengine.com
+    Host imap.fastmail.com
     Port 993
     User peterhogg@fastmail.fm
     TLSType IMAPS
