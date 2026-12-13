@@ -1,4 +1,0 @@
-include ${CFG}/skypeforlinux.local
-
-# Use ~/www as user home
-private ~/www

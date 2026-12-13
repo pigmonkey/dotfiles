@@ -1,5 +1,5 @@
 include ${CFG}/yt-dlp.local
 
 # aria2c is the configured downloader; its async DNS needs netlink.
-private-bin aria2c,ffprobe,setfattr,yt-dlp
+private-bin aria2c,setfattr,yt-dlp
 protocol unix,inet,inet6,netlink

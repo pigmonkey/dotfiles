@@ -1,5 +1,0 @@
-include ${CFG}/weechat.local
-
-whitelist ~/.weechat
-whitelist ~/log
-whitelist ~/www

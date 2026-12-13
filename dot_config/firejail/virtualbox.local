@@ -1,3 +1,0 @@
-include ${CFG}/virtualbox.local
-
-whitelist ~/tmp

@@ -1,4 +1,0 @@
-include ${CFG}/zulip.local
-seccomp !chroot
-private-etc asound.conf,fonts,machine-id,localtime
-ignore private-bin
