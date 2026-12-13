@@ -1,0 +1,11 @@
+{
+    "input": {
+        "blocklist": [],
+        "plugins_order": [
+            "rnnoise#0"
+        ],
+        "rnnoise#0": {
+            "enable-vad": true
+        }
+    }
+}

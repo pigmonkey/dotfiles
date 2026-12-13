@@ -1,0 +1,6 @@
+{
+    "device": "alsa_output.pci-0000_c1_00.6.analog-stereo",
+    "device-description": "Framework 13 speakers",
+    "device-profile": "Speakers",
+    "preset-name": "framework13"
+}

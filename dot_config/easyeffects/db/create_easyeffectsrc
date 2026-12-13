@@ -1,0 +1,5 @@
+[Window]
+inputAutoloadingFallbackPreset=noise-reduction
+inputAutoloadingUsesFallback=true
+outputAutoloadingFallbackPreset=flat
+outputAutoloadingUsesFallback=true
