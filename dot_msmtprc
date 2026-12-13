@@ -31,7 +31,6 @@ host            smtp.fastmail.com
 port            465
 user            peterhogg@fastmail.fm
 passwordeval    creds mail-havenaut-smtp
-tls_trust_file  /etc/ssl/certs/ca-certificates.crt
 from            peter@havenaut.net
 
 # SSH Tunnel (TAD)
@@ -50,7 +49,6 @@ port            465
 user            apikey
 passwordeval    creds mail-tad-sendgrid-smtp
 from            peter@tripleaughtdesign.com
-tls_trust_file  /etc/ssl/certs/ca-certificates.crt
 
 # Set a default account
 account default : havenaut-tunnel
