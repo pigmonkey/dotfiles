@@ -1,7 +1,7 @@
 configurations:
     -
-        host: mail.messagingengine.com
-        port: 992
+        host: imap.fastmail.com
+        port: 993
         tls: true
         tlsOptions:
             rejectUnauthorized: true
