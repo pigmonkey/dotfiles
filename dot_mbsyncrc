@@ -66,5 +66,4 @@ Channel tad-flagged
 Group tad
     Channel tad-inbox
     Channel tad-drafts
-    Channel tad-sent
     Channel tad-flagged
