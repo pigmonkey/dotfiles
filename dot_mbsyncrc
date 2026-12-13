@@ -7,7 +7,6 @@ IMAPAccount havenaut
     Port 993
     User peterhogg@fastmail.fm
     TLSType IMAPS
-    CertificateFile /etc/ssl/certs/ca-certificates.crt
     PassCmd "creds mail-havenaut-imap"
 
 IMAPStore havenaut-remote
@@ -34,7 +33,6 @@ IMAPAccount tad
     Host imap.gmail.com
     User phogg@tripleaughtdesign.com
     TLSType IMAPS
-    CertificateFile /etc/ssl/certs/ca-certificates.crt
     PassCmd "creds mail-tad-imap"
 
 IMAPStore tad-remote
