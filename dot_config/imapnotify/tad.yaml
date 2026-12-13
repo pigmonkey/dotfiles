@@ -7,7 +7,7 @@ configurations:
             rejectUnauthorized: true
         username: phogg@tripleaughtdesign.com
         password: ''
-        passwordCMD: 'keyring get mail-tad imap'
+        passwordCMD: 'creds mail-tad-imap'
         boxes:
             -
                 mailbox: INBOX

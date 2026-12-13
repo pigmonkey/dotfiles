@@ -8,7 +8,7 @@ account         havenaut-tor
 host            smtp.fastmail.com
 port            587
 user            peterhogg@fastmail.fm
-passwordeval    keyring get mail-havenaut smtp
+passwordeval    creds mail-havenaut-smtp
 tls_fingerprint 94:1F:1A:ED:88:9B:30:B5:91:71:83:47:D3:CD:AD:4F:F1:33:01:6A:62:79:24:F2:58:4A:5A:3B:A4:2D:42:CF
 from            peter@havenaut.net
 proxy_host      127.0.0.1
@@ -19,7 +19,7 @@ account         havenaut-tunnel
 host            localhost
 port            1090
 user            peterhogg@fastmail.fm
-passwordeval    keyring get mail-havenaut smtp
+passwordeval    creds mail-havenaut-smtp
 tls_fingerprint 94:1F:1A:ED:88:9B:30:B5:91:71:83:47:D3:CD:AD:4F:F1:33:01:6A:62:79:24:F2:58:4A:5A:3B:A4:2D:42:CF
 from            peter@havenaut.net
 
@@ -28,7 +28,7 @@ account         havenaut
 host            smtp.fastmail.com
 port            587
 user            peterhogg@fastmail.fm
-passwordeval    keyring get mail-havenaut smtp
+passwordeval    creds mail-havenaut-smtp
 tls_trust_file  /etc/ssl/certs/ca-certificates.crt
 from            peter@havenaut.net
 
@@ -37,7 +37,7 @@ account         tad-tunnel
 host            localhost
 port            1091
 user            phogg@tripleaughtdesign.com
-passwordeval    keyring get mail-tad smtp
+passwordeval    creds mail-tad-smtp
 from            peter@tripleaughtdesign.com
 tls_host_override   smtp.gmail.com
 
@@ -46,7 +46,7 @@ account         tad
 host            smtp.sendgrid.net
 port            587
 user            apikey
-passwordeval    keyring get mail-tad sengrid-smtp
+passwordeval    creds mail-tad-sendgrid-smtp
 from            peter@tripleaughtdesign.com
 tls_trust_file  /etc/ssl/certs/ca-certificates.crt
 
