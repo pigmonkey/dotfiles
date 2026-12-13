@@ -1,0 +1,2 @@
+include ${CFG}/gthumb.local
+noblacklist ~/library

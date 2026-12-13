@@ -1,0 +1,2 @@
+include ${CFG}/darktable.local
+noblacklist ~/library

@@ -1,0 +1,5 @@
+include ${CFG}/inkscape.local
+noblacklist ~/library
+
+whitelist ~/tmp
+whitelist ~/www
