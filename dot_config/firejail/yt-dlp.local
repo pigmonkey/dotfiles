@@ -1,0 +1,2 @@
+include ${CFG}/yt-dlp.local
+private-bin ffprobe,yt-dlp,setfattr

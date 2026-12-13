@@ -1,4 +1,4 @@
-include /etc/firejail/firefox.profile
+include ${CFG}/skypeforlinux.local
 
 # Use ~/www as user home
 private ~/www

@@ -1,0 +1,2 @@
+include ${CFG}/aria2c.local
+ignore private-tmp

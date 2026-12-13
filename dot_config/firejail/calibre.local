@@ -1,5 +1,5 @@
+include ${CFG}/calibre.local
 noblacklist ~/library
-include /etc/firejail/calibre.profile
 
 whitelist ~/.config/calibre
 whitelist ~/library/books

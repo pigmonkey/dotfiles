@@ -1,4 +1,4 @@
-include /etc/firejail/rtorrent.profile
+include ${CFG}/rtorrent.local
 
 # Use ~/torrents as user home
 private ~/torrents

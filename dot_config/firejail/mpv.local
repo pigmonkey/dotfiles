@@ -1,5 +1,5 @@
+include ${CFG}/mpv.local
 noblacklist ~/library
-include /etc/firejail/mpv.profile
 
 whitelist ~/.config/mpv
 whitelist ~/library/audio

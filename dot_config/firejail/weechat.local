@@ -1,4 +1,4 @@
-include /etc/firejail/weechat.profile
+include ${CFG}/weechat.local
 
 whitelist ~/.weechat
 whitelist ~/log

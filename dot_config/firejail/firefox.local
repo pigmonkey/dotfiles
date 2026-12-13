@@ -1,0 +1,4 @@
+include ${CFG}/firefox.local
+
+# Use ~/www as user home
+private ~/www

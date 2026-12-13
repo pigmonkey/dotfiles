@@ -1,2 +1,2 @@
-include /etc/firejail/wire-desktop.profile
+include ${CFG}/wire-desktop.local
 private-bin wire-desktop,bash,sh,env,electron4

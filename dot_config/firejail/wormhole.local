@@ -1,0 +1,2 @@
+include ${CFG}/wormhole.local
+private ~/tmp

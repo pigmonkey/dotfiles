@@ -1,0 +1,3 @@
+include ${CFG}/qutebrowser.local
+
+private-etc passwd
