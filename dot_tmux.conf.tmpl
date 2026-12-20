@@ -55,6 +55,9 @@ set -s set-clipboard on
 # The server outlives sessions (tmux.service), so each new session takes
 # sway's socket from the client, like WAYLAND_DISPLAY.
 set -ga update-environment SWAYSOCK
+
+# Allow passthrough.
+set -g allow-passthrough on
 {{- end }}
 
 # Set titles
