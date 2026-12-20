@@ -73,6 +73,10 @@ swayimg.viewer.on_key("p", function() swayimg.viewer.open("prev") end)
 swayimg.viewer.on_key("Shift-underscore", swayimg.viewer.flip_vertical)
 swayimg.viewer.on_key("Shift-bar", swayimg.viewer.flip_horizontal)
 
+-- q: back to the gallery from an image, quit from the gallery.
+swayimg.viewer.on_key("q", function() swayimg.mode = "gallery" end)
+swayimg.gallery.on_key("q", function() swayimg.exit() end)
+
 -- 0: zoom to 100%.
 swayimg.viewer.on_key("0", function() swayimg.viewer.set_fix_scale("real") end)
 
