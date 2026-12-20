@@ -11,6 +11,10 @@ swayimg.gallery.pstore = true
 swayimg.gallery.thumb_size = 400
 swayimg.gallery.aspect = "keep"
 
+-- Show the full path in the otherwise empty bottom right corner.
+swayimg.viewer.text = { bottomright = { "{path}" } }
+swayimg.gallery.text = { bottomright = { "{path}" } }
+
 local function quote(s)
   return "'" .. s:gsub("'", "'\\''") .. "'"
 end
