@@ -2,9 +2,10 @@ include ${CFG}/mpv.local
 noblacklist ~/library
 
 whitelist ~/.config/mpv
+whitelist ~/.local/state/mpv/
 whitelist ~/library/audio
 whitelist ~/library/video
-whitelist ~/www
+whitelist ~/sync
 whitelist ~/tmp
 whitelist ~/torrents
-whitelist ~/.local/state/mpv/
+whitelist ~/www
