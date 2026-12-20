@@ -1,28 +1,55 @@
 #!/bin/sh
-# Move photos into the library, filed by EXIF year and renamed by timestamp.
+# Move photos and videos into the library, filed by year and renamed by
+# timestamp.
 #
 #   photo-import FILE...
 
 library="$HOME/library/pictures"
-status=0
 
-for file in "$@"; do
+# Report an error for $file and fail.
+fail() {
+    echo "photo-import: $1: $file" >&2
+    return 1
+}
+
+# Move $file to $1 unless something is already there.
+move() {
+    [ -e "$1" ] && { fail "exists: $1"; return; }
+    mkdir -p "$(dirname "$1")"
+    mv -v "$file" "$1"
+}
+
+image() {
     # Exif.Image.DateTime looks like "2026:07:25 12:45:06".
     year=$(exiv2 -g Exif.Image.DateTime -Pv "$file" 2>/dev/null | cut -d: -f1)
     case "$year" in
     [0-9][0-9][0-9][0-9]) ;;
-    *) echo "photo-import: no EXIF date: $file" >&2; status=1; continue ;;
+    *) fail "no EXIF date"; return ;;
     esac
-
     dest="$library/$year/$(basename "$file")"
-    if [ -e "$dest" ]; then
-        echo "photo-import: exists: $dest" >&2
-        status=1
-        continue
-    fi
+    move "$dest" && exiv2 -Ftv rename "$dest"
+}
 
-    mkdir -p "$library/$year"
-    mv -v "$file" "$dest" && exiv2 -Ftv rename "$dest" || status=1
+video() {
+    # Videos store their creation time in UTC; QuickTimeUTC converts it to
+    # local time, matching the photo names.
+    stamp=$(exiftool -api QuickTimeUTC -d %Y%m%d_%H%M%S -s3 -CreateDate "$file")
+    case "$stamp" in
+    [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]_[0-9][0-9][0-9][0-9][0-9][0-9]) ;;
+    *) fail "no creation date"; return ;;
+    esac
+    year=$(echo "$stamp" | cut -c1-4)
+    dest="$library/$year/$stamp.${file##*.}"
+    # Set the file time to the creation time, as exiv2 -t does for photos.
+    move "$dest" && touch -t "$(echo "$stamp" | sed 's/_\(....\)\(..\)/\1.\2/')" "$dest"
+}
+
+status=0
+for file in "$@"; do
+    case "$(file -b --mime-type "$file")" in
+    video/*) video ;;
+    *) image ;;
+    esac || status=1
 done
 
 exit $status
