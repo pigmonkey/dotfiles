@@ -162,3 +162,8 @@ cheat() {
 atree() {
   tree -C "$@" | sed 's/ ->.*$//'
 }
+
+# Image gallery of the given folders and their subfolders, skipping dot-folders.
+simg() {
+    fd --no-ignore -t f -t l . "$@" | swayimg -g -f /dev/stdin
+}
