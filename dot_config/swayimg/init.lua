@@ -65,6 +65,10 @@ for key, k in pairs(keys) do
   end)
 end
 
+-- g/G: first and last image in the gallery.
+swayimg.gallery.on_key("g", function() swayimg.gallery.select("first") end)
+swayimg.gallery.on_key("Shift-g", function() swayimg.gallery.select("last") end)
+
 -- n/p: next and previous image.
 swayimg.viewer.on_key("n", function() swayimg.viewer.open("next") end)
 swayimg.viewer.on_key("p", function() swayimg.viewer.open("prev") end)
